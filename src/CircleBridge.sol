@@ -14,12 +14,21 @@
  */
 pragma solidity ^0.7.6;
 
-import "./Relayer.sol";
-import "./Receiver.sol";
+import "./interfaces/IMessageDestinationHandler.sol";
 
-contract CircleBridge is Relayer, Receiver {
+/**
+ * @title CircleBridge
+ * @notice sends messages and receives messages to/from MessageTransmitter
+ */
+contract CircleBridge is IMessageDestinationHandler {
     // ============ Constructor ============
-    constructor() {
+    constructor() {}
+
+    function handleReceiveMessage(
+        uint32 _sourceDomain,
+        bytes32 _sender,
+        bytes memory _messageBody
+    ) external override returns (bool) {
+        // TODO stub
     }
 }
-
