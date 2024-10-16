@@ -17,7 +17,7 @@
  */
 pragma solidity 0.7.6;
 
-import {Initializable} from "@openzeppelin/contracts/proxy/Initializable.sol";
+import {Initializable} from "../../src/v2/Initializable.sol";
 
 contract MockInitializableImplementation is Initializable {
     address public addr;
@@ -26,5 +26,17 @@ contract MockInitializableImplementation is Initializable {
     function initialize(address _addr, uint256 _num) external initializer {
         addr = _addr;
         num = _num;
+    }
+
+    function initializeV2() external reinitializer(2) {}
+
+    function initializeV3() external reinitializer(3) {}
+
+    function disableInitializers() external {
+        _disableInitializers();
+    }
+
+    function initializedVersion() external view returns (uint64) {
+        return _getInitializedVersion();
     }
 }
